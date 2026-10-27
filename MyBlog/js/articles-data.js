@@ -39,6 +39,22 @@
             categoryPage  : "index.html",
             tags          : ["Markdown", "写作", "语法高亮"],
             lastUpdated   : "2026年10月14日"
+        },
+        {
+            id            : 3,
+            title         : "有趣的开源内容记录",
+            summary       : "一篇用于持续记录有趣开源内容的文章，长期维护更新",
+            category      : "写作",
+            date          : "2026年10月27日",
+            readTime      : "阅读时间 5 分钟",
+            author        : "Ethan",
+            authorAvatar  : "./picture/author.webp",
+            coverImage    : "./articles/picture/cool_resources/cover.webp",
+            url           : "articles/article-template.html?slug=cool_resources",
+            contentFile   : "articles/content/cool_resources.html",
+            categoryPage  : "index.html",
+            tags          : ["Markdown", "写作", "记录", "开源资源"],
+            lastUpdated   : "2026年10月27日"
         }
     ];
 
