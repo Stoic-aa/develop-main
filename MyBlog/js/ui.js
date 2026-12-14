@@ -13,7 +13,7 @@
 
     // ====================== 主题模式 ======================
     // 浅色 / 灰色（灰色配色由 html.dark 承载，见 css/style.css）
-    // 一律以本地存储为准，未选择过则默认浅色（不跟随系统偏好）；本地存储值：'light' | 'gray'
+    // 一律以本地存储为准，未选择过则默认暗色（不跟随系统偏好）；本地存储值：'light' | 'gray'
 
     /**
      * 应用主题模式
@@ -41,8 +41,8 @@
     }
 
     function setupDarkModeToggle() {
-        // 一律以本地存储为准；未选择过则默认浅色（不再跟随系统深色偏好）
-        const mode = localStorage.getItem(THEME_KEY) === 'gray' ? 'gray' : 'light';
+        // 一律以本地存储为准；未选择过则默认暗色（不再跟随系统深色偏好）
+        const mode = localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'gray';
         applyThemeMode(mode);
 
         const btn = document.getElementById('theme-toggle-btn');
