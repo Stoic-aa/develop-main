@@ -34,7 +34,9 @@ echo "清理非站点文件..."
 sudo rm -rf "$WEB_ROOT/nginx" \
             "$WEB_ROOT/deploy.sh" \
             "$WEB_ROOT/test.conf" \
-            "$WEB_ROOT/index.back"
+            "$WEB_ROOT/index.back" \
+            "$WEB_ROOT/tailwind.config.js" \
+            "$WEB_ROOT/tailwind.input.css"
 
 # 设置正确的文件权限
 echo "设置文件权限..."

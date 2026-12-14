@@ -1,5 +1,17 @@
-tailwind.config = {
+/**
+ * Tailwind 构建配置：本地预编译 css/tailwind.css（替代原 Play CDN 的运行时编译）
+ * 重新生成：tailwindcss -c tailwind.config.js -i tailwind.input.css -o css/tailwind.css --minify
+ * 主题令牌与页面配置改动后需重新构建，否则新类名不会出现在 css/tailwind.css 中
+ * @type {import('tailwindcss').Config}
+ */
+module.exports = {
     darkMode: "class",
+    content: [
+        "./*.html",
+        "./components/**/*.html",
+        "./js/*.js",
+        "./articles/**/*.html"
+    ],
     theme: {
         extend: {
             colors: {
@@ -63,7 +75,11 @@ tailwind.config = {
             // 移动端整页按 50% 缩放展示（viewport initial-scale=0.5），手机的布局视口被放大到约 780px，
             // 会误触发默认的 sm(640px) / md(768px) 断点，导致手机出现桌面端布局。
             // 这里把这两个断点上移到 1024px（与 lg 对齐），保证手机仍使用移动端布局，桌面端（≥1024px）行为不变。
-            screens: { "sm": "1024px", "md": "1024px" },
-        },
+            screens: { "sm": "1024px", "md": "1024px" }
+        }
     },
-}
+    plugins: [
+        require("@tailwindcss/forms"),
+        require("@tailwindcss/container-queries")
+    ]
+};

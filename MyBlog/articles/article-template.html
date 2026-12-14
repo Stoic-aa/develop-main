@@ -6,15 +6,12 @@
     <meta content="width=device-width, initial-scale=0.5, minimum-scale=0.5, maximum-scale=3.0, user-scalable=yes"
         name="viewport" />
     <title>文章详情 | LogBase</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="../css/tailwind.css" />
     <link rel="stylesheet" href="../css/style.css" />
 
     <!-- 语法高亮：MicroLighter v2.2.0（本地部署，无 CDN / 零运行时依赖） -->
     <link rel="stylesheet" href="../js/vendor/microlighter/themes/github.css" />
     <script type="module" src="../js/vendor/microlighter/microlighter.min.js"></script>
-
-    <!-- Tailwind 配置统一走公共文件，避免各页面各写一份导致漂移 -->
-    <script src="../js/tailwind-config.js"></script>
 
     <!-- 脚本启动入口：公共脚本顺序统一在 js/bootstrap.js 中管理；本页位于子目录，需回退一层 -->
     <script src="../js/bootstrap.js" data-components="../components" data-link-prefix=".."
