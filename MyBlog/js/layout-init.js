@@ -148,8 +148,13 @@
         bindSearchEvent(cfg.searchInputSelector);
         triggerNavHighlight();
 
-        // 派发全局布局就绪事件，供其他脚本监听
+        // 派发全局布局就绪事件，供其他脚本监听（文章列表在此同步渲染完成）
         window.dispatchEvent(new CustomEvent('layout:ready'));
+
+        // 布局与首屏内容就绪后再淡入主内容（页面以 opacity-0 + transition-opacity 标记），
+        // 避免组件和文章渲染完成前只露出静态骨架造成黑屏闪烁
+        document.querySelectorAll('.category-main-container.opacity-0')
+            .forEach(el => el.classList.remove('opacity-0'));
     }
 
     // ====================== 对外公开API ======================
