@@ -151,13 +151,22 @@
         // 派发全局布局就绪事件，供其他脚本监听（文章列表在此同步渲染完成）
         window.dispatchEvent(new CustomEvent('layout:ready'));
 
-        // 布局与首屏内容就绪后再淡入主内容（页面以 opacity-0 + transition-opacity 标记），
-        // 避免组件和文章渲染完成前只露出静态骨架造成黑屏闪烁
-        document.querySelectorAll('.category-main-container.opacity-0')
-            .forEach(el => el.classList.remove('opacity-0'));
+        // 布局与首屏内容就绪后淡入主内容（主容器以 page-fade 标记，见 css/style.css），
+        // 避免组件和内容渲染完成前只露出静态骨架造成黑屏闪烁；
+        // 正文异步渲染的页面（data-fade-manual）由各自脚本渲染完成后调用 revealPageFade
+        document.querySelectorAll('.page-fade:not([data-fade-manual])')
+            .forEach(el => el.classList.add('is-ready'));
     }
 
     // ====================== 对外公开API ======================
+    /**
+     * 主内容淡入：为带 page-fade 的容器标记就绪（见 css/style.css）
+     * 供内容异步渲染的页面（如文章详情页）在首屏内容渲染完成后调用
+     */
+    window.revealPageFade = function revealPageFade() {
+        document.querySelectorAll('.page-fade').forEach(el => el.classList.add('is-ready'));
+    };
+
     /**
      * 布局初始化入口函数
      * @param {Object} [options] 自定义配置项

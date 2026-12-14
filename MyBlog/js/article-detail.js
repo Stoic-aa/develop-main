@@ -268,6 +268,11 @@
         } catch (err) {
             console.error('文章详情页初始化失败:', err);
             renderErrorPage('页面初始化异常，请刷新页面。');
+        } finally {
+            // 正文渲染完成（含错误兜底页）后再淡入文章主内容，避免先露出空文章骨架
+            if (typeof window.revealPageFade === 'function') {
+                window.revealPageFade();
+            }
         }
     });
 

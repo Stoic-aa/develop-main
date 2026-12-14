@@ -63,6 +63,20 @@ h3,
     margin-left: 0 !important;
 }
 
+/* ==================================================================
+   首屏淡入：页面主内容容器默认透明，布局/首屏内容就绪后由 JS 添加 .is-ready 淡入，
+   避免组件注入与异步内容渲染完成前只露出静态骨架造成闪烁
+   （见 js/layout-init.js 的 revealPageFade 与 data-fade-manual 标记）
+   ================================================================== */
+.page-fade {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.page-fade.is-ready {
+    opacity: 1;
+}
+
 /* material-symbols-regular - latin */
 @font-face {
     font-display: swap;
