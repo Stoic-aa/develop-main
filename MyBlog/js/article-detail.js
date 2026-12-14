@@ -72,7 +72,7 @@
         container.innerHTML = '';
         (tags || []).forEach(tag => {
             const span = document.createElement('span');
-            span.className = 'px-3 py-1 bg-surface-container-highest text-slate-600 rounded-full text-xs font-label font-bold tag-item';
+            span.className = 'px-3 py-1 bg-surface-container-highest text-on-surface-variant rounded-full text-xs font-label font-bold tag-item';
             span.textContent = `#${tag}`;
             container.appendChild(span);
         });

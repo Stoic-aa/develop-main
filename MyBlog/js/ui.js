@@ -22,37 +22,42 @@
     function applyThemeMode(mode) {
         const isGray = mode === 'gray';
         document.documentElement.classList.toggle('dark', isGray);
-        updateGrayModeIndicator(isGray);
+        updateThemeToggleButton(isGray);
     }
 
     /**
-     * 更新设置菜单里的灰色模式开关状态
+     * 更新头部主题切换按钮的图标与提示
      * @param {boolean} isGray
      */
-    function updateGrayModeIndicator(isGray) {
-        const status = document.getElementById('gray-mode-status');
-        const knob = document.getElementById('gray-mode-knob');
-        if (!status || !knob) return;
+    function updateThemeToggleButton(isGray) {
+        const btn = document.getElementById('theme-toggle-btn');
+        const icon = document.getElementById('theme-toggle-icon');
+        if (!btn || !icon) return;
 
-        status.classList.toggle('bg-primary', isGray);
-        status.classList.toggle('bg-surface-container-high', !isGray);
-        knob.classList.toggle('bg-white', isGray);
-        knob.classList.toggle('bg-outline-variant', !isGray);
-        knob.style.transform = isGray ? 'translateX(20px)' : '';
+        icon.textContent = isGray ? 'light_mode' : 'dark_mode';
+        const label = isGray ? '切换到浅色模式' : '切换到深色模式';
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
     }
 
     function setupDarkModeToggle() {
         // 一律以本地存储为准；未选择过则默认浅色（不再跟随系统深色偏好）
         const mode = localStorage.getItem(THEME_KEY) === 'gray' ? 'gray' : 'light';
         applyThemeMode(mode);
+
+        const btn = document.getElementById('theme-toggle-btn');
+        if (btn && !btn.__theme_bound) {
+            btn.__theme_bound = true;
+            btn.addEventListener('click', window.toggleThemeMode);
+        }
     }
     // 暴露给详情页使用
     window.setupDarkModeToggle = setupDarkModeToggle;
 
     /**
-     * 手动切换 浅色 / 灰色 模式（设置菜单调用）
+     * 手动切换 浅色 / 灰色 模式（头部主题按钮调用）
      */
-    window.toggleGrayMode = function toggleGrayMode() {
+    window.toggleThemeMode = function toggleThemeMode() {
         const isGray = document.documentElement.classList.contains('dark');
         const next = isGray ? 'light' : 'gray';
         localStorage.setItem(THEME_KEY, next);
